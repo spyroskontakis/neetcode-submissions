@@ -1,0 +1,16 @@
+{
+    "duplicate-integer": {
+        "name": "Contains Duplicate",
+        "slug": "contains-duplicate",
+        "category": "01-arrays-and-hashing",
+        "difficulty": "Easy",
+        "submissions": {
+            "submission-2.py": {
+                "approach": "Hash Set",
+                "filename": "hash_set.py",
+                "time": "O(n) average",
+                "space": "O(n)"
+            }
+        }
+    }
+}
