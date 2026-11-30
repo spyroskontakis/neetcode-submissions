@@ -1,0 +1,49 @@
+name: Organize NeetCode Solutions
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'Data Structures & Algorithms/**'
+      - 'scripts/**'
+      - '.github/workflows/organize.yml'
+
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: organize-neetcode
+  cancel-in-progress: false
+
+jobs:
+  organize:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Organize solutions
+        run: python scripts/organize.py
+
+      - name: Commit and push changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add solutions/
+
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Automatically organize NeetCode solutions"
+            git push
+          fi
